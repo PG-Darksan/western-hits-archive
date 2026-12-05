@@ -1,0 +1,601 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>洋楽名曲アーカイブ＆日本語歌詞ガイド（1960–2026）— 各年の人気洋楽134曲とパブリックドメイン完全対訳</title>
+  <meta
+    name="description"
+    content="1960年から最新2026年まで67年間の人気洋楽134曲を年別に網羅。構成別の日本語歌詞ストーリー意訳ガイド・タイトル＆重要英語フレーズ和訳事典・パブリックドメイン名曲の英語×日本語完全対訳・洋楽クイズ・マイ和訳ノートで洋楽の世界を深く味わえるWebサイトです。"
+  />
+  <meta
+    name="keywords"
+    content="洋楽,日本語歌詞,和訳,人気洋楽,年別,1960,2026,ビルボード,名曲,英語学習,対訳,洋楽クイズ,パブリックドメイン"
+  />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="洋楽名曲アーカイブ＆日本語歌詞ガイド（1960–2026）" />
+  <meta
+    property="og:description"
+    content="1960年〜2026年の各年人気洋楽134曲を日本語歌詞ガイド＆英語フレーズ和訳解説つきで巡るライナーノーツ図鑑。パブリックドメイン名曲の完全対訳も収録。"
+  />
+  <meta property="og:url" content="https://pg-darksan.github.io/western-hits-archive/" />
+  <meta property="og:image" content="https://pg-darksan.github.io/western-hits-archive/assets/hero-vinyl.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+  <link rel="canonical" href="https://pg-darksan.github.io/western-hits-archive/" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Shippori+Mincho+B1:wght@600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="./styles.css" />
+
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("western_hits_theme_v1");
+        if (saved === "dark" || saved === "light") {
+          document.documentElement.setAttribute("data-theme", saved);
+        }
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <a href="#archive-section" class="skip-link">本文（年別洋楽アーカイブ）へ移動</a>
+
+  <!-- ======================================================================
+       Site Header
+       ====================================================================== -->
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a href="#top" class="brand" id="brand-home-link" aria-label="洋楽名曲アーカイブ トップへ">
+        <span class="brand-vinyl" aria-hidden="true"></span>
+        <span class="brand-text">
+          <span class="brand-title">洋楽名曲アーカイブ</span>
+          <span class="brand-sub">WESTERN HITS · 1960–2026</span>
+        </span>
+      </a>
+
+      <nav class="header-nav" aria-label="サイト内ナビゲーション">
+        <a href="#archive-section" class="nav-link" id="nav-archive-link">年別洋楽一覧</a>
+        <a href="#public-domain-section" class="nav-link" id="nav-pd-link">完全対訳コーナー</a>
+        <a href="#quiz-section" class="nav-link" id="nav-quiz-link">洋楽クイズ</a>
+        <a href="#rights-policy" class="nav-link" id="nav-policy-link">著作権ポリシー</a>
+      </nav>
+
+      <div class="header-actions">
+        <a
+          href="#visitor-counter-section"
+          class="header-counter"
+          id="header-visitor-counter"
+          title="サイト累計来客数を見る"
+        >
+          <span class="vc-dot" id="header-vc-dot" aria-hidden="true"></span>
+          <span class="header-counter-label">来客</span>
+          <span class="header-counter-num tabular" id="header-visitor-count">---</span>
+        </a>
+
+        <a
+          href="https://hisator-notebook.com/"
+          target="_blank"
+          rel="sponsored noopener noreferrer"
+          class="header-pr-pill"
+          id="header-hisator-pr"
+          title="PR広告：HisatorNotebook 公式サイトへ"
+        >
+          <picture>
+            <source srcset="./assets/hisator-logo.webp" type="image/webp" />
+            <img
+              src="./assets/hisator-logo.png"
+              alt=""
+              width="20"
+              height="20"
+              class="header-pr-logo"
+              decoding="async"
+            />
+          </picture>
+          <span class="header-pr-name">HisatorNotebook</span>
+          <span class="pr-mini-badge">PR</span>
+        </a>
+
+        <button
+          type="button"
+          class="icon-btn"
+          id="theme-toggle-btn"
+          aria-label="ライト／ダークテーマ切替"
+          title="ライト／ダークテーマ切替"
+        >
+          <svg id="theme-icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+          <svg id="theme-icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none;" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ====================================================================
+         Hero Section
+         ==================================================================== -->
+    <section class="hero" aria-labelledby="hero-heading">
+      <div class="container hero-grid">
+        <div>
+          <p class="hero-eyebrow">JAPANESE LINER NOTES · 1960–2026</p>
+          <h1 class="hero-title" id="hero-heading">
+            あの年の洋楽を、<br />日本語の物語で味わう。
+          </h1>
+          <p class="hero-lead">
+            1960年から最新2026年まで67年間の人気洋楽134曲を年別に厳選収録。著作権法に配慮した<strong>構成別の日本語歌詞ストーリー意訳ガイド</strong>と<strong>英語フレーズ和訳事典</strong>、さらにパブリックドメイン名曲6作品の<strong>英語原詩×完全日本語対訳</strong>を、レコードのライナーノーツをめくるように楽しめます。
+          </p>
+
+          <div class="hero-cta-row">
+            <a href="#archive-section" class="btn btn-primary" id="hero-explore-btn">
+              年別洋楽アーカイブを見る
+            </a>
+            <button type="button" class="btn btn-secondary" id="hero-random-song-btn">
+              ランダムで1曲ひらく
+            </button>
+          </div>
+
+          <div class="hero-stats" aria-label="アーカイブ収録データ">
+            <div class="hero-stat">
+              <span class="hero-stat-num">67年間</span>
+              <span class="hero-stat-label">1960年〜2026年 毎年収録</span>
+            </div>
+            <div class="hero-stat">
+              <span class="hero-stat-num">140曲</span>
+              <span class="hero-stat-label">現代ヒット134＋古典対訳6</span>
+            </div>
+            <div class="hero-stat">
+              <span class="hero-stat-num tabular" id="hero-visitor-count">---</span>
+              <span class="hero-stat-label">サイト累計来客数</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <div class="hero-frame">
+            <picture>
+              <source srcset="./assets/hero-vinyl.webp" type="image/webp" />
+              <img
+                src="./assets/hero-vinyl.jpg"
+                alt="温かい光の差し込むリスニングルームのテーブルに置かれたターンテーブルと開かれたライナーノーツ"
+                width="1376"
+                height="768"
+                fetchpriority="high"
+                decoding="async"
+              />
+            </picture>
+            <div class="hero-obi-caption">
+              <span class="hero-obi-caption-title">アナログ盤の帯と対訳ライナーノーツのように</span>
+              <span class="hero-obi-caption-sub">1960–2026 ARCHIVE</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         Main Archive Section (1960-2026)
+         ==================================================================== -->
+    <section class="section" id="archive-section" aria-labelledby="archive-heading">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="section-kicker">YEAR-BY-YEAR DIRECTORY</p>
+            <h2 class="section-title" id="archive-heading">年別・人気洋楽アーカイブ（1960–2026）</h2>
+            <p class="section-desc">
+              気になる曲をクリックすると、1番・サビ・2番・結びの構成別日本語歌詞ガイド、英語フレーズの発音＆和訳解説、自分だけのローカル和訳メモ帳が開きます。
+            </p>
+          </div>
+        </div>
+
+        <div class="decade-tabs" id="decade-tabs" role="group" aria-label="年代フィルタ"></div>
+        <div class="era-banner" id="era-banner" hidden></div>
+
+        <div class="filter-panel" role="search" aria-label="洋楽検索および絞り込み">
+          <div class="search-wrap">
+            <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            <label for="search-input" class="sr-only">曲名・邦題・歌手・西暦・英語フレーズで検索</label>
+            <input
+              type="search"
+              id="search-input"
+              class="search-input"
+              placeholder="曲名・邦題・歌手名・年号・英語フレーズで検索（例: Queen, 1995, 卒業）"
+              autocomplete="off"
+            />
+            <button
+              type="button"
+              id="search-clear-btn"
+              class="search-clear-btn"
+              aria-label="検索語をクリア"
+              hidden
+            >
+              ×
+            </button>
+          </div>
+
+          <div>
+            <label for="year-select" class="sr-only">年で絞り込み</label>
+            <select id="year-select" class="filter-select">
+              <option value="all">すべての年（1960–2026）</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="genre-select" class="sr-only">ジャンルで絞り込み</label>
+            <select id="genre-select" class="filter-select">
+              <option value="all">すべてのジャンル</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="mood-select" class="sr-only">ムードで絞り込み</label>
+            <select id="mood-select" class="filter-select">
+              <option value="all">すべてのムード</option>
+            </select>
+          </div>
+
+          <button
+            type="button"
+            class="fav-filter-btn"
+            id="fav-filter-btn"
+            aria-pressed="false"
+            title="マイレコード棚（お気に入り保存曲）のみ表示"
+          >
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"></path>
+            </svg>
+            <span>棚 (<span id="fav-count-badge">0</span>)</span>
+          </button>
+        </div>
+
+        <div class="results-bar">
+          <div class="results-meta">
+            <span id="results-summary" aria-live="polite">読み込み中…</span>
+            <button type="button" class="reset-filters-btn" id="reset-filters-btn" hidden>
+              絞り込みをリセット
+            </button>
+          </div>
+
+          <div class="toolbar-right">
+            <div class="segmented" id="sort-toggle-group" role="group" aria-label="並び順">
+              <button type="button" class="segmented-btn is-active" id="sort-desc-btn" data-sort="desc">新しい順</button>
+              <button type="button" class="segmented-btn" id="sort-asc-btn" data-sort="asc">古い順</button>
+            </div>
+            <div class="segmented" id="view-toggle-group" role="group" aria-label="表示形式">
+              <button type="button" class="segmented-btn is-active" id="view-timeline-btn" data-view="timeline">年別</button>
+              <button type="button" class="segmented-btn" id="view-grid-btn" data-view="grid">グリッド</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="songs-container" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         Sponsor Banner: HisatorNotebook (PR)
+         ==================================================================== -->
+    <aside class="sponsor-section" id="hisator-pr-section" aria-label="スポンサー広告：HisatorNotebook">
+      <div class="container">
+        <div class="sponsor-banner">
+          <div class="sponsor-logo-wrap">
+            <picture>
+              <source srcset="./assets/hisator-logo.webp" type="image/webp" />
+              <img
+                class="sponsor-logo"
+                src="./assets/hisator-logo.png"
+                width="68"
+                height="68"
+                alt="HisatorNotebook 公式アプリアイコン"
+                loading="lazy"
+                decoding="async"
+              />
+            </picture>
+            <span class="sponsor-pr-badge">PR · 広告</span>
+          </div>
+
+          <div>
+            <p class="sponsor-eyebrow">ALL-IN-ONE AI WORKSPACE · Windows / Android</p>
+            <h2 class="sponsor-title">洋楽の和訳ノート・英語フレーズ整理・広告なし動画視聴を、1つのワークスペースに。</h2>
+            <p class="sponsor-desc">
+              <strong>HisatorNotebook</strong> は、階層マインドマップ・自由ノート・PDF直接書き込み・Markdown / Office編集・広告非表示の集中動画プレイヤー・3大AI（ChatGPT / Gemini / Claude）連携を一つにまとめた Windows / Android 向けオールインワン・ノートアプリ。お気に入りの洋楽プレイリスト整理や英語歌詞の学習ノートづくりにも大活躍します。
+            </p>
+            <ul class="sponsor-features">
+              <li>階層マインドマップ ＆ 自由ノート</li>
+              <li>広告なしの集中動画プレイヤー</li>
+              <li>2分割・4画面分割ワークスペース</li>
+              <li>3大AI（Gemini / ChatGPT / Claude）統合</li>
+              <li>PDF・Markdown・動画編集に対応</li>
+            </ul>
+          </div>
+
+          <div class="sponsor-cta">
+            <a
+              class="btn btn-primary"
+              id="ad-mid-cta"
+              href="https://hisator-notebook.com/"
+              target="_blank"
+              rel="sponsored noopener noreferrer"
+            >
+              HisatorNotebook 公式サイトを見る ↗
+            </a>
+            <span class="sponsor-platform-note">Windows 10/11 · Android 8.0+ · 30言語対応</span>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- ====================================================================
+         Public Domain Classics: Full Bilingual English x Japanese Lyrics
+         ==================================================================== -->
+    <section class="section section-alt" id="public-domain-section" aria-labelledby="pd-heading">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="section-kicker">PUBLIC DOMAIN CLASSICS · FULL BILINGUAL</p>
+            <h2 class="section-title" id="pd-heading">パブリックドメイン名曲・英語原詩 × 完全日本語対訳</h2>
+            <p class="section-desc">
+              著作権保護期間が満了した不朽の洋楽クラシック6作品については、英語原詩と独自の日本語訳詞を1行ずつ並べて全文掲載しています。『蛍の光』や『埴生の宿』の元の英語歌詞もじっくり読み比べられます。
+            </p>
+          </div>
+        </div>
+
+        <div class="pd-layout">
+          <div class="pd-song-list" id="pd-song-list" role="tablist" aria-label="パブリックドメイン名曲一覧"></div>
+          <div class="pd-reader" id="pd-reader" role="tabpanel" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         Interactive Quiz Section
+         ==================================================================== -->
+    <section class="section" id="quiz-section" aria-labelledby="quiz-heading">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="section-kicker">INTERACTIVE QUIZ</p>
+            <h2 class="section-title" id="quiz-heading">洋楽ヒット年代＆英語フレーズ和訳クイズ</h2>
+            <p class="section-desc">
+              1960〜2026年の134曲からランダムに10問出題。「この名曲は何年のヒット？」と「象徴英語フレーズの意味は？」の2モードで腕試しできます。
+            </p>
+          </div>
+        </div>
+
+        <div class="quiz-card">
+          <div class="quiz-top-bar">
+            <div class="segmented" id="quiz-mode-group" role="group" aria-label="クイズモード選択">
+              <button type="button" class="segmented-btn is-active" id="quiz-mode-year" data-quiz-mode="year">ヒット年当て</button>
+              <button type="button" class="segmented-btn" id="quiz-mode-phrase" data-quiz-mode="phrase">英語フレーズ和訳</button>
+            </div>
+
+            <div class="quiz-score-strip">
+              <span>進行：<strong id="quiz-progress-label">1 / 10</strong></span>
+              <span>スコア：<strong id="quiz-current-score">0</strong></span>
+              <span>自己ベスト：<strong id="quiz-best-score">0 / 10</strong></span>
+            </div>
+          </div>
+
+          <div id="quiz-stage" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         Rights & Copyright Policy Section
+         ==================================================================== -->
+    <section class="section section-alt" id="rights-policy" aria-labelledby="policy-heading">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="section-kicker">RIGHTS &amp; COMPLIANCE POLICY</p>
+            <h2 class="section-title" id="policy-heading">著作権・歌詞掲載ポリシー</h2>
+            <p class="section-desc">
+              本サイトは作詞家・作曲家・アーティストおよび音楽出版社・管理団体（JASRAC / NexTone 等）への敬意を最優先とし、日本の著作権法（複製権・翻案権・翻訳権）に抵触しない健全な設計で運営しています。
+            </p>
+          </div>
+        </div>
+
+        <div class="policy-grid">
+          <article class="policy-card">
+            <div class="policy-num">POLICY 01</div>
+            <h3 class="policy-title">保護期間中の歌詞全文・逐語対訳は非掲載</h3>
+            <p class="policy-desc">
+              1960年〜2026年の著作権保護期間中にある楽曲については、歌詞全文の転載や逐語的な全文和訳を行わず、独自執筆の「構成別ストーリー日本語意訳ガイド」および短い語彙・イディオム解説を提供しています。
+            </p>
+          </article>
+
+          <article class="policy-card">
+            <div class="policy-num">POLICY 02</div>
+            <h3 class="policy-title">パブリックドメイン作品のみ全文対訳を掲載</h3>
+            <p class="policy-desc">
+              「完全対訳コーナー」に掲載している6作品は、1928年以前公開かつ作詞者没後70年以上経過（または伝承民謡）により保護期間が満了したパブリックドメイン作品のみを厳選しています。
+            </p>
+          </article>
+
+          <article class="policy-card">
+            <div class="policy-num">POLICY 03</div>
+            <h3 class="policy-title">公式音源・許諾済み歌詞サービスへの導線</h3>
+            <p class="policy-desc">
+              各楽曲のライナーノーツ詳細画面には、YouTube公式MV・Spotify・Apple Music・Genius・Musixmatch への検索リンクを併設し、権利者に還元される公式環境でフル音源・許諾歌詞を楽しめるよう設計しています。
+            </p>
+          </article>
+
+          <article class="policy-card">
+            <div class="policy-num">POLICY 04</div>
+            <h3 class="policy-title">ジャケット画像無断転載なし・ローカル和訳メモ</h3>
+            <p class="policy-desc">
+              アーティスト写真やCDジャケットの無断転載を行わず、日本のレコード帯に着想を得た独自のタイポグラフィ意匠で表現しています。また「マイ和訳ノート」の内容はお使いの端末内（localStorage）にのみ保存されます。
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         Visitor Counter Section
+         ==================================================================== -->
+    <section class="visitor-section" id="visitor-counter-section" aria-labelledby="vc-heading">
+      <div class="container">
+        <div class="visitor-card">
+          <div>
+            <div class="visitor-kicker">
+              <span class="vc-dot" id="vc-status-dot" aria-hidden="true"></span>
+              <span id="vc-status-note">集計データを読み込み中…</span>
+            </div>
+            <h2 class="visitor-title" id="vc-heading">来客数カウンター</h2>
+            <p class="visitor-note">
+              洋楽名曲アーカイブへのご来訪ありがとうございます。同一セッション内の重複リロードを除き、全訪問者の累計・本日の来客数（日本時間）を集計しています。
+            </p>
+          </div>
+
+          <div class="visitor-metrics">
+            <div class="visitor-metric-box">
+              <span class="visitor-metric-label">累計来客数</span>
+              <span class="visitor-metric-value tabular" id="footer-visitor-count">---</span>
+            </div>
+            <div class="visitor-metric-box">
+              <span class="visitor-metric-label">本日の来客数 (JST)</span>
+              <span class="visitor-metric-value tabular" id="today-visitor-count">---</span>
+            </div>
+            <div class="visitor-metric-box">
+              <span class="visitor-metric-label">あなたの訪問回数</span>
+              <span class="visitor-metric-value tabular" id="personal-visit-count">1</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ======================================================================
+       Site Footer
+       ====================================================================== -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>洋楽名曲アーカイブ＆日本語歌詞ガイド（1960–2026）</strong>
+        <div style="margin-top:4px; font-size:12px;">
+          GitHub Pages 公開サイト · 著作権法配慮の独自執筆ライナーノーツ図鑑
+        </div>
+      </div>
+
+      <div class="footer-links">
+        <a href="#archive-section">年別一覧</a>
+        <a href="#public-domain-section">完全対訳</a>
+        <a href="#quiz-section">洋楽クイズ</a>
+        <a href="#rights-policy">著作権ポリシー</a>
+        <a
+          href="https://hisator-notebook.com/"
+          target="_blank"
+          rel="sponsored noopener noreferrer"
+          id="footer-hisator-pr-link"
+        >
+          PR: HisatorNotebook ↗
+        </a>
+        <a
+          href="https://github.com/PG-Darksan/western-hits-archive"
+          target="_blank"
+          rel="noopener noreferrer"
+          id="footer-github-link"
+        >
+          GitHub ↗
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ======================================================================
+       Song Liner-Notes Detail Modal
+       ====================================================================== -->
+  <div
+    class="modal-backdrop"
+    id="song-modal-backdrop"
+    aria-hidden="true"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modal-title-en"
+  >
+    <div class="modal-dialog">
+      <div class="modal-head">
+        <div class="modal-head-left">
+          <div class="modal-vinyl-badge" id="modal-vinyl-badge" aria-hidden="true"></div>
+          <div>
+            <div class="modal-year-pill" id="modal-year-pill">1975</div>
+            <h2 class="modal-title-en" id="modal-title-en">Title</h2>
+            <p class="modal-title-jp" id="modal-title-jp">邦題</p>
+            <p class="modal-artist-line" id="modal-artist-line">Artist</p>
+          </div>
+        </div>
+
+        <div class="modal-head-actions">
+          <button
+            type="button"
+            class="icon-btn card-fav-btn"
+            id="modal-fav-btn"
+            aria-label="マイレコード棚に保存"
+            aria-pressed="false"
+            title="マイレコード棚に保存"
+          ></button>
+          <button
+            type="button"
+            class="icon-btn"
+            id="modal-close-btn"
+            aria-label="モーダルを閉じる"
+            title="閉じる (Esc)"
+          >
+            ✕
+          </button>
+        </div>
+      </div>
+
+      <div class="modal-tabs-bar">
+        <div class="modal-tabs" id="modal-tabs" role="tablist">
+          <button type="button" class="modal-tab-btn is-active" id="modal-tab-lyrics" data-modal-tab="lyrics" role="tab" aria-selected="true">
+            日本語歌詞ガイド
+          </button>
+          <button type="button" class="modal-tab-btn" id="modal-tab-phrases" data-modal-tab="phrases" role="tab" aria-selected="false">
+            英語フレーズ和訳
+          </button>
+          <button type="button" class="modal-tab-btn" id="modal-tab-note" data-modal-tab="note" role="tab" aria-selected="false">
+            マイ和訳ノート
+          </button>
+        </div>
+
+        <button type="button" class="btn btn-secondary btn-sm" id="modal-font-toggle-btn">
+          文字：標準
+        </button>
+      </div>
+
+      <div class="modal-body" id="modal-body"></div>
+
+      <div class="modal-foot">
+        <button type="button" class="btn btn-secondary btn-sm" id="modal-prev-btn">← 前の曲</button>
+        <button type="button" class="btn btn-secondary btn-sm" id="modal-next-btn">次の曲 →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Data & App Scripts (defer keeps parse non-blocking while preserving exact load order) -->
+  <script defer src="./data/era-summaries.js"></script>
+  <script defer src="./data/public-domain-lyrics.js"></script>
+  <script defer src="./data/songs-1960s-1970s.js"></script>
+  <script defer src="./data/songs-1980s-1990s.js"></script>
+  <script defer src="./data/songs-2000s-2010s.js"></script>
+  <script defer src="./data/songs-2020s.js"></script>
+  <script defer src="./js/visitor-counter.js"></script>
+  <script defer src="./js/app.js"></script>
+</body>
+</html>
