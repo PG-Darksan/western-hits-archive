@@ -2,7 +2,7 @@
 
 1960年から最新2026年まで67年間の人気洋楽 **134曲（各年2曲）** を年別にまとめ、著作権法に配慮した**構成別の日本語歌詞ストーリー意訳ガイド**と**英語フレーズ和訳解説**、さらにパブリックドメイン名曲 **6作品** の**英語原詩×完全日本語対訳**を楽しめる静的Webサイトです。
 
-- **公開URL（GitHub Pages）**: https://pg-darksan.github.io/western-hits-archive/
+- **公開URL（GitHub Pages）**: https://western-hits-archive.hisator-notebook.com/
 
 ## 主な機能
 
