@@ -1,5 +1,5 @@
 /* ==========================================================================
-   洋楽名曲アーカイブ＆日本語歌詞ガイド（1960–2026）— メインアプリケーション
+   洋楽名曲アーカイブ（1960–2026）— メインアプリケーション
    ========================================================================== */
 
 (function () {
@@ -90,11 +90,11 @@
         url: `https://music.apple.com/jp/search?term=${query}`
       },
       {
-        label: "Genius 公式歌詞・解説 ↗",
+        label: "Genius で歌詞を見る ↗",
         url: `https://genius.com/search?q=${query}`
       },
       {
-        label: "Musixmatch 許諾歌詞 ↗",
+        label: "Musixmatch で歌詞を見る ↗",
         url: `https://www.musixmatch.com/search/${lyricsQuery}`
       }
     ];
@@ -116,17 +116,17 @@
     notes: loadJsonStorage(NOTES_KEY, {}),
     filteredSongs: [],
     activeSongId: null,
-    activeModalTab: "lyrics", // lyrics | phrases | note
+    activeModalTab: "note", // note
     largeModalText: false,
     activePdId: pdSongs[0] ? pdSongs[0].id : null,
     pdMode: "bilingual", // bilingual | jp | en
-    quizMode: "year", // year | phrase
+    quizMode: "year", // year | artist
     quizQuestions: [],
     quizIndex: 0,
     quizScore: 0,
     quizStreak: 0,
     quizAnswered: false,
-    quizBest: loadJsonStorage(QUIZ_BEST_KEY, { year: 0, phrase: 0 })
+    quizBest: Object.assign({ year: 0, artist: 0 }, loadJsonStorage(QUIZ_BEST_KEY, {}))
   };
 
   /* ========================================================================
@@ -274,9 +274,7 @@
           song.mood,
           song.chartHighlight,
           song.japanTieIn,
-          song.story,
-          ...(song.keyPhrases || []).map((k) => `${k.phrase} ${k.meaning} ${k.kana}`),
-          ...(song.lyricFlow || []).map((l) => `${l.enNote} ${l.jpGuide}`)
+          song.story
         ]
           .join(" ")
           .toLowerCase();
@@ -308,13 +306,6 @@
   function renderSongCard(song) {
     const isFav = state.favorites.has(song.id);
     const obiColor = DECADE_OBI_COLORS[song.decade] || "var(--accent)";
-    const firstPhrase = song.keyPhrases && song.keyPhrases[0] ? song.keyPhrases[0] : null;
-    const coreGuide =
-      song.lyricFlow && song.lyricFlow[1]
-        ? song.lyricFlow[1].jpGuide
-        : song.lyricFlow && song.lyricFlow[0]
-          ? song.lyricFlow[0].jpGuide
-          : song.story;
 
     return `
       <article
@@ -323,7 +314,7 @@
         data-song-id="${escapeHtml(song.id)}"
         tabindex="0"
         role="button"
-        aria-label="${escapeHtml(song.year)}年 ${escapeHtml(song.title)}（${escapeHtml(song.artistJp)}）の日本語歌詞ガイドを開く"
+        aria-label="${escapeHtml(song.year)}年 ${escapeHtml(song.title)}（${escapeHtml(song.artistJp)}）の解説を開く"
       >
         <div class="song-obi" style="--obi-color: ${obiColor};" aria-hidden="true">
           <span class="song-obi-year">${song.year}</span>
@@ -352,13 +343,11 @@
           <h3 class="song-title-en">${escapeHtml(song.title)}</h3>
           <p class="song-title-jp">${escapeHtml(song.jpTitle)}</p>
           <p class="song-artist">${escapeHtml(song.artist)}（${escapeHtml(song.artistJp)}）</p>
-          <p class="song-snippet">${escapeHtml(coreGuide)}</p>
+          <p class="song-snippet">${escapeHtml(song.story)}</p>
 
           <div class="song-card-foot">
-            <span class="song-phrase-chip" title="${firstPhrase ? escapeHtml(firstPhrase.phrase + " = " + firstPhrase.meaning) : ""}">
-              ${firstPhrase ? `“${escapeHtml(firstPhrase.phrase)}”` : escapeHtml(song.chartHighlight)}
-            </span>
-            <span class="song-open-cta">日本語ガイドを読む →</span>
+            <span class="song-phrase-chip">${escapeHtml(song.chartHighlight)}</span>
+            <span class="song-open-cta">解説を読む →</span>
           </div>
         </div>
       </article>
@@ -521,60 +510,17 @@
     `;
 
     let tabContent = "";
-    if (state.activeModalTab === "lyrics") {
-      tabContent = `
-        <p class="lyric-flow-notice">
-          ※著作権法（複製権・翻訳権）に配慮し、歌詞全文は転載せず、曲の構成に沿った独自の意訳ガイドを掲載
-        </p>
-        <div class="lyric-flow-list">
-          ${song.lyricFlow
-            .map(
-              (sec) => `
-                <section class="lyric-section-card">
-                  <div class="lyric-section-head">
-                    <span class="lyric-section-badge">${escapeHtml(sec.section)}</span>
-                    <span class="lyric-section-cue">${escapeHtml(sec.enNote)}</span>
-                  </div>
-                  <p class="lyric-section-jp">${escapeHtml(sec.jpGuide)}</p>
-                </section>
-              `
-            )
-            .join("")}
-        </div>
-      `;
-    } else if (state.activeModalTab === "phrases") {
-      tabContent = `
-        <p class="lyric-flow-notice">
-          タイトルや楽曲を象徴する短い英語表現・イディオムの読み方とニュアンス
-        </p>
-        <div class="phrase-list">
-          ${song.keyPhrases
-            .map(
-              (kp) => `
-                <article class="phrase-card">
-                  <div class="phrase-head">
-                    <span class="phrase-en">${escapeHtml(kp.phrase)}</span>
-                    <span class="phrase-kana">発音目安：${escapeHtml(kp.kana)}</span>
-                  </div>
-                  <p class="phrase-meaning">和訳：${escapeHtml(kp.meaning)}</p>
-                  <p class="phrase-nuance">${escapeHtml(kp.nuance)}</p>
-                </article>
-              `
-            )
-            .join("")}
-        </div>
-      `;
-    } else {
+    {
       const savedNote = state.notes[song.id] || "";
       tabContent = `
         <div class="personal-note-box">
           <p class="personal-note-hint">
-            日本語訳メモ・思い出・好きなフレーズを書き留められる（データはブラウザ内の <code>localStorage</code> にのみ保存。外部へは公開されない）
+            感想や思い出を書き留められる（データはブラウザ内の <code>localStorage</code> にのみ保存。外部へは公開されない）
           </p>
           <textarea
             id="personal-note-input"
             class="personal-note-textarea"
-            placeholder="例：サビのこの表現が好き、自分の意訳メモ、この曲を聴いていた思い出など…"
+            placeholder="例：初めて聴いた時の思い出、好きなアレンジなど"
           >${escapeHtml(savedNote)}</textarea>
           <div class="personal-note-foot">
             <span class="note-status" id="personal-note-status">${savedNote ? "保存済みのメモがあります" : ""}</span>
@@ -590,7 +536,7 @@
     const officialLinks = buildOfficialLinks(song);
     const linksHtml = `
       <div class="official-links-block">
-        <p class="official-links-title">公式音源・許諾済みフル歌詞サービスで聴く／読む</p>
+        <p class="official-links-title">公式の音源・歌詞サービスで聴く／読む</p>
         <div class="official-links-row">
           ${officialLinks
             .map(
@@ -641,7 +587,7 @@
     if (!song) return;
 
     state.activeSongId = song.id;
-    state.activeModalTab = "lyrics";
+    state.activeModalTab = "note";
 
     const backdrop = document.getElementById("song-modal-backdrop");
     const vinyl = document.getElementById("modal-vinyl-badge");
@@ -749,8 +695,8 @@
           <p class="pd-reader-jp">${escapeHtml(activeSong.jpTitle)}</p>
           <p class="pd-reader-meta">${escapeHtml(activeSong.author)} ／ ${escapeHtml(activeSong.pdNote)}</p>
         </div>
-        <div class="segmented" role="group" aria-label="対訳表示切替">
-          <button type="button" class="segmented-btn${state.pdMode === "bilingual" ? " is-active" : ""}" id="pd-mode-bilingual" data-pd-mode="bilingual">英語×日本語 対訳</button>
+        <div class="segmented" role="group" aria-label="表示切替">
+          <button type="button" class="segmented-btn${state.pdMode === "bilingual" ? " is-active" : ""}" id="pd-mode-bilingual" data-pd-mode="bilingual">英語と日本語</button>
           <button type="button" class="segmented-btn${state.pdMode === "jp" ? " is-active" : ""}" id="pd-mode-jp" data-pd-mode="jp">日本語のみ</button>
           <button type="button" class="segmented-btn${state.pdMode === "en" ? " is-active" : ""}" id="pd-mode-en" data-pd-mode="en">英語原詩のみ</button>
         </div>
@@ -783,7 +729,7 @@
   }
 
   /* ========================================================================
-     Interactive Quiz (Year Quiz & Phrase Translation Quiz)
+     Interactive Quiz (Year Quiz & Artist Quiz)
      ======================================================================== */
   function shuffle(arr) {
     const copy = arr.slice();
@@ -830,26 +776,21 @@
           explain: `${song.year}年（${getJapaneseEra(song.year)}）のヒット曲。${song.story}`
         };
       } else {
-        const phraseObj = song.keyPhrases[0];
         const distractors = shuffle(
-          songs
-            .filter((s) => s.id !== song.id && s.keyPhrases && s.keyPhrases[0])
-            .map((s) => s.keyPhrases[0].meaning)
-        )
-          .filter((m) => m !== phraseObj.meaning)
-          .slice(0, 3);
-        const options = shuffle([phraseObj.meaning, ...distractors]).map((m) => ({
-          value: m,
-          label: m
+          [...new Set(songs.map((s) => s.artistJp))].filter((a) => a !== song.artistJp)
+        ).slice(0, 3);
+        const options = shuffle([song.artistJp, ...distractors]).map((a) => ({
+          value: a,
+          label: a
         }));
         return {
           song,
-          correctValue: phraseObj.meaning,
-          promptLabel: `QUESTION · 英語フレーズ和訳クイズ`,
-          questionText: `${song.year}年「${song.title}」に登場する “${phraseObj.phrase}” の意味は？`,
-          hint: `アーティスト：${song.artist}（${song.artistJp}） ／ 発音目安：${phraseObj.kana}`,
+          correctValue: song.artistJp,
+          promptLabel: `QUESTION · 歌手当て`,
+          questionText: `${song.year}年のヒット曲「${song.title}」（${song.jpTitle}）を歌ったのは？`,
+          hint: `${song.genre} ／ ${song.chartHighlight}`,
           options,
-          explain: `正解は「${phraseObj.meaning}」。${phraseObj.nuance}`
+          explain: `正解は${song.artistJp}（${song.artist}）。${song.story}`
         };
       }
     });
@@ -891,7 +832,7 @@
           <div style="display:flex; justify-content:center; gap:10px; flex-wrap:wrap;">
             <button type="button" class="btn btn-primary" id="quiz-retry-btn">もう10問チャレンジする</button>
             <button type="button" class="btn btn-secondary" id="quiz-switch-btn">
-              ${state.quizMode === "year" ? "フレーズ和訳クイズを試す" : "ヒット年当てクイズを試す"}
+              ${state.quizMode === "year" ? "歌手当てクイズを試す" : "ヒット年当てクイズを試す"}
             </button>
           </div>
         </div>
@@ -901,7 +842,7 @@
       if (retryBtn) retryBtn.addEventListener("click", () => startQuiz(state.quizMode));
       if (switchBtn)
         switchBtn.addEventListener("click", () =>
-          startQuiz(state.quizMode === "year" ? "phrase" : "year")
+          startQuiz(state.quizMode === "year" ? "artist" : "year")
         );
       return;
     }
@@ -979,7 +920,7 @@
         const actions = document.getElementById("quiz-actions-slot");
         if (actions) {
           actions.innerHTML = `
-            <button type="button" class="btn btn-secondary btn-sm" id="quiz-open-song-btn">この曲の日本語ガイドを見る</button>
+            <button type="button" class="btn btn-secondary btn-sm" id="quiz-open-song-btn">この曲の解説を見る</button>
             <button type="button" class="btn btn-primary btn-sm" id="quiz-next-btn">
               ${state.quizIndex + 1 >= state.quizQuestions.length ? "結果を見る" : "次の問題へ →"}
             </button>
