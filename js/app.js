@@ -398,7 +398,7 @@
       listContainer.innerHTML = `
         <div class="empty-state">
           <h3>条件に合う洋楽が見つかりませんでした</h3>
-          <p>検索キーワードや年代・ジャンル・お気に入り絞り込みを緩めてもう一度お試しください。</p>
+          <p>検索語や絞り込み条件を緩めて再検索</p>
           <button type="button" class="btn btn-secondary btn-sm" id="empty-reset-btn">絞り込みをリセット</button>
         </div>
       `;
@@ -524,7 +524,7 @@
     if (state.activeModalTab === "lyrics") {
       tabContent = `
         <p class="lyric-flow-notice">
-          ※著作権法（複製権・翻訳権）に配慮し、歌詞全文の転載は行わず、曲の構成に沿った独自の日本語ストーリー意訳ガイドを掲載しています。
+          ※著作権法（複製権・翻訳権）に配慮し、歌詞全文は転載せず、曲の構成に沿った独自の意訳ガイドを掲載
         </p>
         <div class="lyric-flow-list">
           ${song.lyricFlow
@@ -545,7 +545,7 @@
     } else if (state.activeModalTab === "phrases") {
       tabContent = `
         <p class="lyric-flow-notice">
-          タイトルや楽曲を象徴する短い英語表現・イディオムの読み方とニュアンス解説です。洋楽リスニングや英語学習にお役立てください。
+          タイトルや楽曲を象徴する短い英語表現・イディオムの読み方とニュアンス
         </p>
         <div class="phrase-list">
           ${song.keyPhrases
@@ -569,7 +569,7 @@
       tabContent = `
         <div class="personal-note-box">
           <p class="personal-note-hint">
-            自分だけの日本語訳メモや、聴いたときの思い出・好きなフレーズの勉強メモを書き留められます（データはお使いのブラウザ内 <code>localStorage</code> にのみ保存され、外部へ公開されません）。
+            日本語訳メモ・思い出・好きなフレーズを書き留められる（データはブラウザ内の <code>localStorage</code> にのみ保存。外部へは公開されない）
           </p>
           <textarea
             id="personal-note-input"
@@ -827,7 +827,7 @@
           questionText: `「${song.title}」（${song.artistJp}）は何年の人気ヒット曲？`,
           hint: `邦題：${song.jpTitle} ／ ${song.chartHighlight} ／ ${song.japanTieIn}`,
           options,
-          explain: `${song.year}年（${getJapaneseEra(song.year)}）のヒット曲です。${song.story}`
+          explain: `${song.year}年（${getJapaneseEra(song.year)}）のヒット曲。${song.story}`
         };
       } else {
         const phraseObj = song.keyPhrases[0];
