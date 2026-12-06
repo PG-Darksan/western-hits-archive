@@ -103,7 +103,7 @@ window.WESTERN_SONGS.push(
     country: "US",
     genre: "Pop",
     mood: "人生・郷愁",
-    chartHighlight: "全米8週連続1位・全英6週連続1位（名盤『ミッドナイツ』リード曲）",
+    chartHighlight: "全米通算8週1位・全英6週連続1位（名盤『ミッドナイツ』リード曲）",
     japanTieIn: "自分自身の欠点を自虐とユーモアで描き、等身大の不安を歌って世界中で大共感",
     story:
       "真夜中の眠れない自省をテーマにした名盤『ミッドナイツ』のリード曲。世界最大のポップスターでありながら、自身のコンプレックス・被害妄想・自己嫌悪をユーモラスかつ赤裸々に歌い上げ、世界中の共感を集めた"
@@ -171,7 +171,7 @@ window.WESTERN_SONGS.push(
     country: "US",
     genre: "Pop",
     mood: "切ない恋",
-    chartHighlight: "全米2位・全英2位・2024年Spotify世界最多再生曲（年間1位）",
+    chartHighlight: "全米2位・全英2位・2024年Spotify世界年間3位",
     japanTieIn: "爽やかなメロディに一途な愛を込めたビリー最大のロングヒット",
     story:
       "従来のダークなイメージを覆す爽やかで温かなポップサウンドに乗せ、似た者同士の二人が生涯寄り添いたいと願う一途な愛を歌い、世界中で空前のロングヒットを記録した"
@@ -223,10 +223,10 @@ window.WESTERN_SONGS.push(
     country: "US",
     genre: "Folk・Country",
     mood: "切ない恋",
-    chartHighlight: "2026年Billboard年間Hot 100 1位（30週1位の歴史的新記録）",
-    japanTieIn: "2026年の全米音楽史を塗り替えた圧倒的ロングヒット・カントリーバラード",
+    chartHighlight: "Billboard Hot 100 歴代最長の1位記録（2026年9月に通算23週で更新）",
+    japanTieIn: "Hot 100 の最長1位記録を塗り替えたカントリー曲",
     story:
-      "2026年のBillboard Hot 100で前人未到の30週1位＆年間首位という歴史的大記録を打ち立てた、エラ・ラングリーの代表曲。テキサスとテネシーという二つの土地のあいだで揺れる恋人の心変わりを、哀愁漂うカントリーの旋律で映画のように描く"
+      "エラ・ラングリーのカントリー曲。2025年10月に発表され、2026年2月に初めて全米1位となり、9月には通算23週目の1位で『All I Want for Christmas Is You』（22週）を抜いて Hot 100 の歴代最長1位記録を打ち立てた"
   },
   {
     id: "2026-the-fate-of-ophelia",
@@ -239,9 +239,9 @@ window.WESTERN_SONGS.push(
     country: "US",
     genre: "Pop",
     mood: "希望・応援",
-    chartHighlight: "2026年最初の全米Hot 100 1位・2026年Billboard年間トップ5",
-    japanTieIn: "2026年年間トップ・アーティスト獲得アルバム『The Life of a Showgirl』象徴曲",
+    chartHighlight: "全米Hot 100 通算10週以上1位（テイラー自身の最長記録）",
+    japanTieIn: "アルバム『The Life of a Showgirl』（2025年）のリード曲",
     story:
-      "テイラー・スウィフトが5度目のBillboard年間トップ・アーティストに輝いた2026年を象徴するリード曲。シェイクスピア『ハムレット』のオフィーリアの悲劇になぞらえ、愛によって破滅の運命から救われたと劇的に歌う"
+      "テイラー・スウィフトの2025年のアルバム『The Life of a Showgirl』のリード曲。2025年10月の発表から全米1位を続け、2026年1月に通算9週目の1位で自身の最長記録を更新した。シェイクスピア『ハムレット』のオフィーリアの悲劇になぞらえ、愛によって破滅の運命から救われたと劇的に歌う"
   }
 );
